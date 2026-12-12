@@ -1,6 +1,7 @@
 [project]
 name = "appzip"
-version = "0.1.0"
+version = "1.0.0"
+license = "MIT"
 description = "Bundle your python application as a cross-platform executable zip app."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -9,6 +10,19 @@ dependencies = [
     "packaging>=26.3",
     "typer>=0.27.3",
 ]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Build Tools",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "License :: Freely Distributable",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/wolf-william-wetzel/appzip"
 
 [project.scripts]
 appzip = "appzip.__main__:app"
