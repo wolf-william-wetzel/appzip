@@ -199,13 +199,13 @@ class Config(GenConfig):
             # Load entry points from project table.
             if self.scripts or self.gui_scripts:
                 self.entry_points.extend(ep.with_group("appzip.ep.console") for ep in self.scripts)
-                self.entry_points.extend(ep.with_group("appzip.ep.app.w") for ep in self.gui_scripts)
+                self.entry_points.extend(ep.with_group("appzip.ep.console.w") for ep in self.gui_scripts)
             # Use __main__.py as an entry point.
             elif (self.base_dir / "__main__.py").exists():
-                self.entry_points.append(EntryPoint(self.name, "__main__.py", "appzip.ep.app"))
+                self.entry_points.append(EntryPoint(self.name, "__main__.py", "appzip.ep.console"))
             # Use __main__.pyw as an entry point.
             elif (self.base_dir / "__main__.pyw").exists():
-                self.entry_points.append(EntryPoint(self.name, "__main__.pyw", "appzip.ep.app.w"))
+                self.entry_points.append(EntryPoint(self.name, "__main__.pyw", "appzip.ep.console.w"))
             # No entry points found.
             else:
                 missing = "__main__.py[w]" if self.path.is_dir() else "entry points"
